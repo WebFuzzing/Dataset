@@ -39,7 +39,7 @@ services:
       - '/data/db'
     environment:
       MONGODB_REPLICA_SET_MODE: primary
-      ALLOW_EMPTY_PASSWORD: yes
+      ALLOW_EMPTY_PASSWORD: 'yes'
     volumes:
       - ./additional_files/spring-ecommerce/mongo_import.sh:/docker-entrypoint-initdb.d/mongo_import.sh
       - ./additional_files/spring-ecommerce/init.json:/fixtures/init.json

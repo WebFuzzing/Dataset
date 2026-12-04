@@ -39,7 +39,7 @@ services:
       - '/data/db'
     environment:
       MONGODB_REPLICA_SET_MODE: primary
-      ALLOW_EMPTY_PASSWORD: yes
+      ALLOW_EMPTY_PASSWORD: 'yes'
   keycloak:
     image: quay.io/keycloak/keycloak:26.0.0
     # needed due to low defaults on Linux, leading DBs to crash when running out of open file descriptors
