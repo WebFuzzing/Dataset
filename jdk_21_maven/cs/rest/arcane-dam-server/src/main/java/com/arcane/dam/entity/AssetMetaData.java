@@ -1,5 +1,7 @@
 package com.arcane.dam.entity;
 
+// MODIFIED
+// AWS SDK v2 @DynamoDbBean (annotations on getters, same attribute names, table names set in the repositories) instead of v1 DynamoDBMapper annotations
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -64,3 +66,4 @@ public class AssetMetaData {
         return userId;
     }
 }
+// MODIFIED

@@ -1,5 +1,7 @@
 package com.arcane.dam.entity;
 
+// MODIFIED
+// AWS SDK v2 @DynamoDbBean (annotations on getters, same attribute names) instead of v1 @DynamoDBDocument
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import software.amazon.awssdk.enhanced.dynamodb.mapper.annotations.DynamoDbAttribute;
@@ -44,3 +46,4 @@ public class Space {
         return tags;
     }
 }
+// MODIFIED

@@ -96,16 +96,32 @@
 			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
 			<version>2.6.0</version>
 		</dependency>
+		<!--          MODIFIED-->
+		<!-- Only Cognito still uses AWS SDK v1; was the whole aws-java-sdk. -->
 		<dependency>
 			<groupId>com.amazonaws</groupId>
 			<artifactId>aws-java-sdk-cognitoidp</artifactId>
 			<version>1.12.777</version>
 		</dependency>
+		<!--          MODIFIED-->
 		<dependency>
 			<groupId>software.amazon.awssdk</groupId>
 			<artifactId>s3</artifactId>
 			<version>2.29.17</version>
 		</dependency>
+		<!--          MODIFIED-->
+		<!-- DynamoDB moved to AWS SDK v2. Was:
+		<dependency>
+			<groupId>com.amazonaws</groupId>
+			<artifactId>aws-java-sdk-dynamodb</artifactId>
+			<version>1.12.1</version>
+		</dependency>
+		<dependency>
+			<groupId>com.github.derjust</groupId>
+			<artifactId>spring-data-dynamodb</artifactId>
+			<version>5.1.0</version>
+		</dependency>
+		spring-data-dynamodb was only used by repository/UserRepo.java, an interface no one enabled; it was deleted. -->
 		<dependency>
 			<groupId>software.amazon.awssdk</groupId>
 			<artifactId>dynamodb</artifactId>
@@ -116,6 +132,7 @@
 			<artifactId>dynamodb-enhanced</artifactId>
 			<version>2.29.17</version>
 		</dependency>
+		<!--          MODIFIED-->
 		<dependency>
 			<groupId>org.modelmapper</groupId>
 			<artifactId>modelmapper</artifactId>
@@ -135,6 +152,15 @@
 			<artifactId>cognitoidentityprovider</artifactId>
 			<version>2.29.9</version>
 		</dependency>
+		<!--          MODIFIED-->
+		<!-- Duplicate of the springdoc dependency above, removed. Was:
+		<dependency>
+			<groupId>org.springdoc</groupId>
+			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+			<version>2.6.0</version>
+		</dependency>
+		-->
+		<!--          MODIFIED-->
 	</dependencies>
 
 	<build>
@@ -143,6 +169,12 @@
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 				<configuration>
+					<!--          MODIFIED-->
+					<!-- WFD expects a single self-contained "arcane-dam-server-sut.jar". The classifier keeps
+					     the plain jar as the main artifact, which the embedded driver depends on. -->
+					<finalName>arcane-dam-server</finalName>
+					<classifier>sut</classifier>
+					<!--          MODIFIED-->
 					<excludes>
 						<exclude>
 							<groupId>org.projectlombok</groupId>

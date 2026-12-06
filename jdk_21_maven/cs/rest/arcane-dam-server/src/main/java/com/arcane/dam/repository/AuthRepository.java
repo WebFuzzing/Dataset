@@ -1,5 +1,7 @@
 package com.arcane.dam.repository;
 
+// MODIFIED
+// Rewritten on the AWS SDK v2 DynamoDbEnhancedClient, same operations; was the v1 DynamoDBMapper
 import com.arcane.dam.entity.Users;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
@@ -39,3 +41,4 @@ public class AuthRepository {
                 .orElse(null);
     }
 }
+// MODIFIED

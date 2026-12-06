@@ -2,6 +2,10 @@ package com.arcane.dam.service.impl;
 
 import com.arcane.dam.dto.AssetResponseDTO;
 import com.arcane.dam.entity.AssetMetaData;
+// MODIFIED
+// Unused import removed
+//import com.arcane.dam.entity.Space;
+// MODIFIED
 import com.arcane.dam.entity.Users;
 import com.arcane.dam.exception.CustomException;
 import com.arcane.dam.repository.AssetRepository;
@@ -20,11 +24,15 @@ import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
 import software.amazon.awssdk.core.ResponseBytes;
 import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.services.s3.S3Client;
+// MODIFIED
 import software.amazon.awssdk.services.s3.S3ClientBuilder;
+// MODIFIED
 import software.amazon.awssdk.services.s3.model.*;
 
 import java.io.IOException;
+// MODIFIED
 import java.net.URI;
+// MODIFIED
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -48,11 +56,14 @@ public class AssetServiceImpl implements AssetService {
     @Value("${aws.secret_key}")
     private String secretKey;
 
+    // MODIFIED
+    // Optional endpoint and region, so a local S3 emulator can be used
     @Value("${aws.endpoint:}")
     private String endpoint;
 
     @Value("${aws.region:us-east-1}")
     private String region;
+    // MODIFIED
 
     private S3Client s3Client;
     private final AssetRepository assetRepository;
@@ -61,6 +72,8 @@ public class AssetServiceImpl implements AssetService {
     @PostConstruct
     private void initialize() {
         AwsBasicCredentials awsCredentials = AwsBasicCredentials.create(accessKey, secretKey);
+        // MODIFIED
+        // Was Region.US_EAST_1 with no endpoint override (real AWS only)
         S3ClientBuilder builder = S3Client.builder()
                 .credentialsProvider(StaticCredentialsProvider.create(awsCredentials))
                 .region(software.amazon.awssdk.regions.Region.of(region));
@@ -68,6 +81,7 @@ public class AssetServiceImpl implements AssetService {
             builder.endpointOverride(URI.create(endpoint)).forcePathStyle(true);
         }
         s3Client = builder.build();
+        // MODIFIED
     }
 
     @Override

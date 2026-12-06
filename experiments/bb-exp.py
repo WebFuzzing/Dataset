@@ -78,6 +78,7 @@ JSON="json"
 # To ge the SUTs, you need in EMB to run the script "scripts/dist.py"
 SUTS = [
     Sut("adoptme",False,SLEEP,JSON,["jdk_21_maven/cs/rest/adoptme/target/classes"]),
+    Sut("arcane-dam-server",True,SLEEP,JSON,["jdk_21_maven/cs/rest/arcane-dam-server/target/classes"]),
     Sut("arimaa",True,SLEEP,JSON,["jdk_21_maven/cs/rest/arimaa/target/classes"]),
     Sut("bibliothek",False,SLEEP,JSON,["jdk_17_gradle/cs/rest/bibliothek/build/classes"]),
     Sut("blogapi",True, SLEEP,JSON,["jdk_8_maven/cs/rest/original/blogapi/target/classes"]),

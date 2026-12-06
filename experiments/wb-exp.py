@@ -183,6 +183,7 @@ class Sut:
 SUTS = [
     # REST
     Sut("adoptme", JDK_21),
+    Sut("arcane-dam-server", JDK_21),
     Sut("arimaa", JDK_21),
     Sut("bibliothek",  JDK_17),
     Sut("blogapi",JDK_8),

@@ -9,6 +9,7 @@ suts <- function(){
   SUTS <- c(
 ### REST
 "adoptme",
+"arcane-dam-server",
 "arimaa",
 "bibliothek",
 "blogapi",

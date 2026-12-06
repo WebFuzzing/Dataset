@@ -2,7 +2,9 @@ package com.arcane.dam.config.security;
 
 import com.amazonaws.auth.AWSStaticCredentialsProvider;
 import com.amazonaws.auth.BasicAWSCredentials;
+// MODIFIED
 import com.amazonaws.client.builder.AwsClientBuilder;
+// MODIFIED
 import com.amazonaws.regions.Regions;
 import com.amazonaws.services.cognitoidp.AWSCognitoIdentityProvider;
 import com.amazonaws.services.cognitoidp.AWSCognitoIdentityProviderClientBuilder;
@@ -22,12 +24,17 @@ public class CognitoConfig {
     @Value("${aws.region}")
     private String region;
 
+    // MODIFIED
+    // Optional endpoint, so a local Cognito emulator can be used
     @Value("${aws.endpoint:}")
     private String endpoint;
+    // MODIFIED
 
     @Bean
     public AWSCognitoIdentityProvider cognitoIdentityProvider() {
         BasicAWSCredentials awsCredentials = new BasicAWSCredentials(accessKey, secretKey);
+        // MODIFIED
+        // Was a fixed region (real AWS only); the endpoint override is used when aws.endpoint is set
         AWSCognitoIdentityProviderClientBuilder builder = AWSCognitoIdentityProviderClientBuilder.standard()
                 .withCredentials(new AWSStaticCredentialsProvider(awsCredentials));
         if (endpoint != null && !endpoint.isBlank()) {
@@ -36,5 +43,6 @@ public class CognitoConfig {
             builder.withRegion(Regions.fromName(region));
         }
         return builder.build();
+        // MODIFIED
     }
 }

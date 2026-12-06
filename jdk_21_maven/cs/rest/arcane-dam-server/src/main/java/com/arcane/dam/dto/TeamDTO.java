@@ -1,5 +1,9 @@
 package com.arcane.dam.dto;
 
+// MODIFIED
+// Unused AWS SDK v1 import removed, as that SDK is no longer a dependency
+//import com.amazonaws.services.dynamodbv2.datamodeling.DynamoDBAttribute;
+// MODIFIED
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

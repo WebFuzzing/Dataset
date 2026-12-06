@@ -1,5 +1,8 @@
 package com.arcane.dam.repository;
 
+// MODIFIED
+// Rewritten on the AWS SDK v2 DynamoDbEnhancedClient, same operations; was the v1 DynamoDBMapper.
+// Also getUserByUserName filtered on "userName", but the stored attribute is "username".
 import com.arcane.dam.entity.Space;
 import com.arcane.dam.entity.Users;
 import lombok.RequiredArgsConstructor;
@@ -149,3 +152,4 @@ public class UserRepository {
         }
     }
 }
+// MODIFIED

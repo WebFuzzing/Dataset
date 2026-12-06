@@ -23,6 +23,11 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
+// MODIFIED
+// Unused imports removed
+//import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+//import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
+// MODIFIED
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -61,12 +66,16 @@ public class SecurityConfig {
     @Value("${sample.jwe-key-value}")
     RSAPrivateKey key;
 
+    // MODIFIED
+    // Switch to turn security off (default on; the WFD drivers keep it on)
     @Value("${app.security.enabled:true}")
     private boolean securityEnabled;
+    // MODIFIED
 
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        // MODIFIED
         if (!securityEnabled) {
             return http
                     .csrf(AbstractHttpConfigurer::disable)
@@ -75,10 +84,15 @@ public class SecurityConfig {
                     .addFilter(corsConfig.corsFilter())
                     .build();
         }
+        // MODIFIED
         return http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(requests -> requests
+                        // MODIFIED
+                        // The schema must be readable without a token
+                        //.requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/api/auth/**", "/v3/api-docs/**", "/swagger-ui/**").permitAll()
+                        // MODIFIED
                         .requestMatchers("/api/v1/asset/download/").hasRole("admin")
                         .anyRequest().authenticated())
 
