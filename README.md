@@ -51,6 +51,7 @@ If you are using WFD in an academic work, you can cite the following:
 > Omur Sahin, Man Zhang, Dmitry Dygalo, Madalin Ilie, Thomas Rooijakkers, Erieke Weitenberg, Andrea Arcuri.
 > **Web Fuzzing Commons, Dataset, Guidelines and Evaluations to Support Experimentation in REST API Fuzzing**.
 > [arxiv 2509.01612](https://arxiv.org/abs/2509.01612)
+
 For the old version still called EMB, you can refer to:
 
 > A. Arcuri, M. Zhang, A. Golmohammadi, A. Belhadi, J. P. Galeotti, B. Marculescu, S. Seran.
