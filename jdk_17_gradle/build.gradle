@@ -1,6 +1,6 @@
 
 allprojects {
     ext {
-        EVOMASTER_VERSION = "6.3.0"
+        EVOMASTER_VERSION = "6.3.1-SNAPSHOT"
     }
 }
