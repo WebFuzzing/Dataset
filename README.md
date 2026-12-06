@@ -48,9 +48,9 @@ To see an example of using these drivers with EvoMaster to generate test cases, 
 
 If you are using WFD in an academic work, you can cite the following:
 
-> O. Sahin, M. Zhang, A. Arcuri.
-> **WFC/WFD: Web Fuzzing Commons, Dataset and Guidelines to Support Experimentation in REST API Fuzzing**. [arxiv 2509.01612](https://arxiv.org/abs/2509.01612)
-
+> Omur Sahin, Man Zhang, Dmitry Dygalo, Madalin Ilie, Thomas Rooijakkers, Erieke Weitenberg, Andrea Arcuri.
+> **Web Fuzzing Commons, Dataset, Guidelines and Evaluations to Support Experimentation in REST API Fuzzing**.
+> [arxiv 2509.01612](https://arxiv.org/abs/2509.01612)
 For the old version still called EMB, you can refer to:
 
 > A. Arcuri, M. Zhang, A. Golmohammadi, A. Belhadi, J. P. Galeotti, B. Marculescu, S. Seran.
@@ -281,33 +281,83 @@ Auth configuration files can found in the [auth](auth) folder.
 
 ## Using This Repository
 
-Due to several reasons, the software in this repository is not published as a library (e.g., on Maven).
-To use WFD, you need to clone this repository:
+There are at last 2 different ways to use this repository: for _black box_ experiments, and for _white box_ experiments. 
+Instructions for these two are different. 
+
+
+## Black Box Setup
+
+For REST APIs, all APIs in WFD are published on Docker Hub under [webfuzzing](https://hub.docker.com/u/webfuzzing).
+All Docker Compose files and other needed files (e.g., auth configurations and OpenAPI schema) are published in [webfuzzing/wfd](https://hub.docker.com/r/webfuzzing/wfd).
+
+To run experiments for Black-Box testing, you do not need to clone this repository. 
+Scaffolding scripts to run experiments are available in the [Web Fuzzing Evaluations](https://github.com/WebFuzzing/Evaluations) (WFE) repository. 
+
+
+However, for debugging, you can clone this repository:
 
 ```
 git clone https://github.com/WebFuzzing/Dataset.git
 ```
 
-There are at least 2 main use cases for WFD:
-
-* Run experiments __black-box__ fuzzers
-
-* Run experiments with __white-box__ _EvoMaster_
-
-
-_Black-box_ testing: you can build all the SUTs via Docker using  `scripts/dist.py`. Once the script is completed, all the SUTs will be available under the `dist` folder. Each SUT can be started with the Docker Compose files under `dockerfiles`. For example:
+Each SUT can be started with the Docker Compose files under `dockerfiles`. For example:
 
 ```
 docker-compose -f dockerfiles/reservations-api.yaml up
 ```
 
-_White-box_ testing: after `scripts/dist.py`, run `scripts/dist.py --evomaster`.
+Note: these Docker Compose files use the images of the API already published on Docker Hub. 
+You do not need to build them locally (which would had been done with `scripts/dist.py`).
+
+
+## White Box Setup
+
+>WARNING: currently, white-box experiment scaffolding is still in this repository, but it will be refactored and moved to [WFE](https://github.com/WebFuzzing/Evaluations) in the future.      
+
+
+Currently, for white-box experiments, Docker is not used, and the APIs need to be built locally. 
+
+You need to run `scripts/dist.py` to build the APIs (which will be put in the `dist` folder). 
+Then, after that, need to run `scripts/dist.py --evomaster` to build the EvoMaster drivers (which will be put under `dist` as well).
 This builds only the external _driver_ executables for _EvoMaster_ (no APIs) and copies `evomaster-agent.jar` into the `dist` folder.
 It requires the _EvoMaster_ version declared in `scripts/build/.env` to be installed in your local `~/.m2` (e.g., with `mvn install` in _EvoMaster_), as `~/.m2` is mounted into the Docker builds.
+
+In the built `dist` folder, the files will be organized as follows:
+`<name>-sut.jar` will be the non-instrumented SUTs, whereas their executable drivers for white-box testing will be called `<name>-evomaster-runner.jar`.
+Instrumentation can be done at runtime by attaching the `evomaster-agent.jar` JavaAgent. If you are running experiments with EvoMaster, this will be automatically attached when running experiments with experiment scripts (discussed in the next sections). Or it can be attached manually with JVM option `-Devomaster.instrumentation.jar.path=evomaster-agent.jar` when starting the driver.
+
+
+You can also build (and install) each module separately, based on needs.
+For example, a Maven module can be installed with:
+
+``mvn clean install -DskipTests``
+
+However, it is important to understand how this repository is structured, to be able to effectively navigate through it.
+Each folder represents a set of SUTs (and drivers) that can be built using the same tools.
+For example, the folder `jdk_8_maven` contains all the SUTs that need JDK 8 and are built with Maven.
+On the other hand, the SUTs in the folder `jdk_11_gradle` require JDK 11 and Gradle.
+
+Each module has 2 submodules, called `cs` (short for "Case Study") and `em` (short for "EvoMaster").
+`cs` contains all the source code of the different SUTs, whereas `em` contains all the drivers.
+Note: building a top-module will build as well all of its internal submodules.
+
+The _EvoMaster_ driver classes for Java  are called `EmbeddedEvoMasterController`.
+Note that Java also has a different kind of driver called `ExternalEvoMasterController`.
+The difference is that in External the SUT is started on a separated process, and not running in the same JVM of the driver itself.
+
+
+
+### Issue With Third-Party Libraries
 
 Regarding Maven, most-third party dependencies are automatically downloaded from Maven Central.
 However, some dependencies are from GitHub, which unfortunately require authentication to be able to download such dependencies.
 Unfortunately, they have [no intention](https://github.com/orgs/community/discussions/26634) to fix this huge usability issue :(
+
+For most (all?) APIs, we have replaced these external repositories with local copies of the JAR files. 
+So, in theory, it should not be a problem (as validated when building on GitHub Actions). 
+However, the following is needed in case there are still some issues (e.g., when adding a new API to WFD). 
+
+
 In your home folder, you need to create a configuration file for Maven, in particular `.m2/settings.xml`, with the following configurations:
 
 ```
@@ -339,46 +389,23 @@ In latest versions of Maven, you need to create an authorization token in GitHub
 
 
 
-In the built `dist` folder, the files will be organized as follows:
- `<name>-sut.jar` will be the non-instrumented SUTs, whereas their executable drivers for white-box testing will be called `<name>-evomaster-runner.jar`.
- Instrumentation can be done at runtime by attaching the `evomaster-agent.jar` JavaAgent. If you are running experiments with EvoMaster, this will be automatically attached when running experiments with experiment scripts (discussed in next section). Or it can be attached manually with JVM option `-Devomaster.instrumentation.jar.path=evomaster-agent.jar` when starting the driver.
 
 
-You can also build (and install) each module separately, based on needs.
-For example, a Maven module can be installed with:
-
-``mvn clean install -DskipTests``
-
-However, it is important to understand how this repository is structured, to be able to effectively navigate through it.
-Each folder represents a set of SUTs (and drivers) that can be built using the same tools.
-For example, the folder `jdk_8_maven` contains all the SUTs that need JDK 8 and are built with Maven.
-On the other hand, the SUTs in the folder `jdk_11_gradle` require JDK 11 and Gradle.
-
-Each module has 2 submodules, called `cs` (short for "Case Study") and `em` (short for "EvoMaster").
-`cs` contains all the source code of the different SUTs, whereas `em` contains all the drivers.
-Note: building a top-module will build as well all of its internal submodules.
-
-The _EvoMaster_ driver classes for Java  are called `EmbeddedEvoMasterController`.
-Note that Java also has a different kind of driver called `ExternalEvoMasterController`.
-The difference is that in External the SUT is started on a separated process, and not running in the same JVM of the driver itself.
-
-
-### Running Experiments 
+### Running Experiments for White-Box
 
 To simplify the running of experiments, we provide different scripts under the [experiments](experiments) folder:
 
-1) __bb-exp.py__: to set up black-box experiments, generating Bash scripts.
-2) __wb-exp.py__: to set up white-box experiments, generating Bash scripts.
-3) __schedule.py__: to enable running and scheduling Bash job scripts in parallel. 
-
-
+* __wb-exp.py__: to set up white-box experiments, generating Bash scripts. 
+* __schedule.py__: to enable running and scheduling Bash job scripts in parallel. 
 
 For debugging/experimenting with EvoMaster in white-box testing, you can also "start" each driver directly from an IDE (e.g., IntelliJ).
 Each of these drivers has a "main" method that is running a REST API (binding on default port 40100), where each operation (like start/stop/reset the SUT) can be called via an HTTP message by EvoMaster.
 
+Note that you will need to have different versions of JDK installed on your machine (e.g., LTSs from 8 to 25), as well as setup few environment variables (e.g., a `JAVA_HOME_$V` for each different `$V` version). 
+Presence of these environment variables is then verified in `wb-exp.py`, which will crash if any is missing, giving an explanation message.
 
 
-## Old Versions
+### Old Versions
 
 The old releases of EMB are linked in version number with the release of EvoMaster, as EvoMaster's libraries are used in the drivers (e.g., to clean databases and configure auth info).
 In the Git repository of EMB, we did tag the versions of EMB.
