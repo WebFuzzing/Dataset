@@ -1,6 +1,7 @@
 package em.external.digitalbanking;
 
 
+import com.datastax.oss.driver.api.core.CqlSession;
 import org.evomaster.client.java.controller.ExternalSutController;
 import org.evomaster.client.java.controller.InstrumentedSutStarter;
 import org.evomaster.client.java.controller.api.dto.auth.AuthenticationDto;
@@ -16,6 +17,7 @@ import org.testcontainers.kafka.KafkaContainer;
 import redis.clients.jedis.JedisPooled;
 import redis.clients.jedis.UnifiedJedis;
 
+import java.net.InetSocketAddress;
 import java.time.Duration;
 import java.util.List;
 import java.util.Set;
@@ -42,6 +44,8 @@ public class ExternalEvoMasterController extends ExternalSutController {
     private static final String CASSANDRA_CLUSTER = "test";
 
     private static final String CASSANDRA_DATACENTER = "datacenter1";
+
+    private static final String CASSANDRA_KEYSPACE = "banking";
 
     private static final String KAFKA_VERSION = "3.8.1";
 
@@ -136,6 +140,8 @@ public class ExternalEvoMasterController extends ExternalSutController {
      */
     private ReflectionBasedRedisClient redisHeuristicsClient;
 
+    private CqlSession cql;
+
     public ExternalEvoMasterController() {
         this(DEFAULT_CONTROLLER_PORT, "../target/digitalbanking-sut.jar", DEFAULT_SUT_PORT, 120, "java");
     }
@@ -209,6 +215,11 @@ public class ExternalEvoMasterController extends ExternalSutController {
         kafka.start();
         cassandra.start();
         initCassandraSchema();
+        cql = CqlSession.builder()
+                .addContactPoint(new InetSocketAddress(cassandra.getHost(), cassandra.getMappedPort(CASSANDRA_PORT)))
+                .withLocalDatacenter(CASSANDRA_DATACENTER)
+                .withKeyspace(CASSANDRA_KEYSPACE)
+                .build();
         redisClient = new JedisPooled("redis://:" + REDIS_PASSWORD + "@"
                 + redis.getHost() + ":" + redis.getMappedPort(REDIS_PORT));
         redisHeuristicsClient = new ReflectionBasedRedisClient(
@@ -241,6 +252,10 @@ public class ExternalEvoMasterController extends ExternalSutController {
             redisHeuristicsClient.close();
             redisHeuristicsClient = null;
         }
+        if (cql != null) {
+            cql.close();
+            cql = null;
+        }
         cassandra.stop();
         kafka.stop();
         redis.stop();
@@ -254,6 +269,11 @@ public class ExternalEvoMasterController extends ExternalSutController {
     @Override
     public ReflectionBasedRedisClient getRedisConnection() {
         return redisHeuristicsClient;
+    }
+
+    @Override
+    public Object getCassandraConnection() {
+        return cql;
     }
 
     @Override

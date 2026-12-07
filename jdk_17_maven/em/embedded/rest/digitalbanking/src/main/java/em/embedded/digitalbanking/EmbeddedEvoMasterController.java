@@ -1,5 +1,6 @@
 package em.embedded.digitalbanking;
 
+import com.datastax.oss.driver.api.core.CqlSession;
 import com.jphaugla.DemoApplication;
 import org.evomaster.client.java.controller.EmbeddedSutController;
 import org.evomaster.client.java.controller.InstrumentedSutStarter;
@@ -230,6 +231,11 @@ public class EmbeddedEvoMasterController extends EmbeddedSutController {
         return null;
     }
 
+
+    @Override
+    public Object getCassandraConnection() {
+        return ctx != null ? ctx.getBean(CqlSession.class) : null;
+    }
 
     @Override
     public ProblemInfo getProblemInfo() {

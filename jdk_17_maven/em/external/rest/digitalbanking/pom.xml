@@ -64,6 +64,13 @@
             <artifactId>lettuce-core</artifactId>
             <version>6.2.6.RELEASE</version>
         </dependency>
+
+        <!-- For getCassandraConnection. Same version as the SUT's (Spring Boot 3.1.4), as it also shadows the SUT's own. -->
+        <dependency>
+            <groupId>com.datastax.oss</groupId>
+            <artifactId>java-driver-core</artifactId>
+            <version>4.15.0</version>
+        </dependency>
     </dependencies>
 
 
