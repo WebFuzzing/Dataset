@@ -234,6 +234,11 @@ public class EmbeddedEvoMasterController extends EmbeddedSutController {
     }
 
     @Override
+    public Object getCassandraConnection() {
+        return cql;
+    }
+
+    @Override
     public ProblemInfo getProblemInfo() {
         return new RestProblem(
                 "http://localhost:" + server.getPort() + "/openapi.json",

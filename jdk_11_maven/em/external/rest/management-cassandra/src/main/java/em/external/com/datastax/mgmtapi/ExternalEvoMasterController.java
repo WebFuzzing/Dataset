@@ -279,6 +279,11 @@ public class ExternalEvoMasterController extends ExternalSutController {
     }
 
     @Override
+    public Object getCassandraConnection() {
+        return cql;
+    }
+
+    @Override
     public ProblemInfo getProblemInfo() {
         return new RestProblem(
                 getBaseURL() + "/openapi.json",
