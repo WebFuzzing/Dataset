@@ -64,7 +64,7 @@ This option uses docker to support all of the non-application components (kafka,
 git clone https://github.com/jphaugla/Redisearch-Digital-Banking.git
 ```
 * Refer to the notes for redis Docker images used but don't get too bogged down as docker compose handles everything except for a few admin steps on tomcat.
- * [Redis stack docker instructions](https://redis.io/docs/stack/get-started/install/docker/)
+ * [Redis stack docker instructions](https://redis.io/docs/latest/operate/oss_and_stack/install/install-stack/docker/)
 * Open terminal and change to the github home where you will see the docker-compose.yml file, then: 
 ```bash
 docker-compose -f docker-compose-kafka.yml -f docker-compose.yml -f docker-compose-cassandra.yml up -d
