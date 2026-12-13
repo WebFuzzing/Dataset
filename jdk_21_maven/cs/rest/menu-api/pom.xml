@@ -74,7 +74,11 @@
                         <goals><goal>repackage</goal></goals>
                         <configuration>
                             <finalName>menu-api</finalName>
-                            <classifier>exec</classifier>
+                            <!--          MODIFIED-->
+                            <!-- WFD expects a single self-contained "menu-api-sut.jar" -->
+                            <classifier>sut</classifier>
+                            <!-- <classifier>exec</classifier> -->
+                            <!--          MODIFIED-->
                         </configuration>
                     </execution>
                 </executions>

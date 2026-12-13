@@ -34,6 +34,7 @@ suts <- function(){
 "lovemining",
 "management-cassandra",
 "market",
+"menu-api",
 "microcks",
 "movies-xml",
 "notebook-manager",
