@@ -208,6 +208,7 @@ SUTS = [
     Sut("lovemining", JDK_21),
     Sut("management-cassandra", JDK_11),
     Sut("market",  JDK_11),
+    Sut("menu-api", JDK_21),
     Sut("microcks", JDK_21),
     Sut("movies-xml", JDK_21),
     Sut("notebook-manager", JDK_8),

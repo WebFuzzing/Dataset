@@ -85,7 +85,7 @@ How to setup authentication information, based on the current content of the ini
 Auth configuration files can found in the [auth](auth) folder. 
 
 
-### REST: Java/Kotlin (56)
+### REST: Java/Kotlin (57)
 
 * **AdoptMe** (not-known license), [jdk_21_maven/cs/rest/adoptme](jdk_21_maven/cs/rest/adoptme), from [https://github.com/daanimelian/Programacion3-TPO](https://github.com/daanimelian/Programacion3-TPO)
 
@@ -136,6 +136,8 @@ Auth configuration files can found in the [auth](auth) folder.
 * **Management API for Apache Cassandra** (Apache), [jdk_11_maven/cs/rest/management-cassandra](jdk_11_maven/cs/rest/management-cassandra), from [https://github.com/k8ssandra/management-api-for-apache-cassandra](https://github.com/k8ssandra/management-api-for-apache-cassandra)
 
 * **Market** (MIT), [jdk_11_maven/cs/rest-gui/market](jdk_11_maven/cs/rest-gui/market), from [https://github.com/aleksey-lukyanets/market](https://github.com/aleksey-lukyanets/market)
+
+* **Menu API** (MIT), [jdk_21_maven/cs/rest/menu-api](jdk_21_maven/cs/rest/menu-api), from [https://github.com/suarezrominajulieta/menu-api](https://github.com/suarezrominajulieta/menu-api)
 
 * **Microcks** (Apache), [jdk_21_maven/cs/rest-gui/microcks](jdk_21_maven/cs/rest-gui/microcks), from [https://github.com/microcks/microcks](https://github.com/microcks/microcks)
 

@@ -117,6 +117,7 @@ COPY jdk_11_maven/cs/rest/management-cassandra/management-api-server/target/clas
 COPY jdk_11_maven/cs/rest-gui/market/market-core/target/classes  ${CLASS_FILES}/jdk_11_maven/cs/rest-gui/market/market-core/target/classes
 COPY jdk_11_maven/cs/rest-gui/market/market-rest/target/classes  ${CLASS_FILES}/jdk_11_maven/cs/rest-gui/market/market-rest/target/classes
 COPY jdk_11_maven/cs/rest-gui/market/market-web/target/classes  ${CLASS_FILES}/jdk_11_maven/cs/rest-gui/market/market-web/target/classes
+COPY jdk_21_maven/cs/rest/menu-api/target/classes  ${CLASS_FILES}/jdk_21_maven/cs/rest/menu-api/target/classes
 COPY jdk_21_maven/cs/rest-gui/microcks/commons/model/target/classes  ${CLASS_FILES}/jdk_21_maven/cs/rest-gui/microcks/commons/model/target/classes
 COPY jdk_21_maven/cs/rest-gui/microcks/commons/util/target/classes  ${CLASS_FILES}/jdk_21_maven/cs/rest-gui/microcks/commons/util/target/classes
 COPY jdk_21_maven/cs/rest-gui/microcks/commons/util-el/target/classes  ${CLASS_FILES}/jdk_21_maven/cs/rest-gui/microcks/commons/util-el/target/classes

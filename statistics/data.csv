@@ -67,4 +67,5 @@ TRUE,flight-search-api,REST,Java,JDK 21,Maven,194,14440,MongoDB,MIT,40,TRUE,http
 TRUE,notebook-manager,REST,Java,JDK 8,Maven,10,826,MySQL,UNDEFINED,5,FALSE,https://github.com/birddevelper/NoteBookManager
 TRUE,pn-paper-tracker,REST,Java,JDK 21,Maven,254,24197,DynamoDB,EUPL,8,FALSE,https://github.com/pagopa/pn-paper-tracker
 TRUE,gravitee,REST,Java,JDK 21,Maven,7349,886852,MongoDB,Apache,1007,TRUE,https://github.com/gravitee-io/gravitee-api-management
+TRUE,menu-api,REST,Java,JDK 21,Maven,63,6175,H2,MIT,25,FALSE,https://github.com/suarezrominajulieta/menu-api
 
